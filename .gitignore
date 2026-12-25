@@ -30,6 +30,11 @@ coverage/
 # --- Secretos y configuración local ---
 .env
 *.local
+# Credenciales sueltas del usuario (nunca commitear)
+atlas-credentials.env
+mongo.txt
+*.credentials.env
+secrets*.txt
 
 # --- Logs y archivos de SO ---
 *.log

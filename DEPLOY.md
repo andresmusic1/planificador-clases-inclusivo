@@ -82,6 +82,7 @@ Reglas del valor (el parser del backend acepta comas y también JSON):
 - La variable **reemplaza por completo** el default de desarrollo (`localhost:3000/5173`) en Render — es lo deseado; el dev local usa el backend local.
 - Opcional temporal: mientras el DNS no propaga, añade también el subdominio de Netlify para poder probar:
   `https://planificador.aulasonido.blog,httpsTU-SITIO.netlify.app` (luego puedes quitarlo).
+  > **Hecho (2026-12-24):** `CORS_ORIGINS` en Render está temporalmente en `https://planificador.aulasonido.blog,https://planificador-clases-inclusivo.netlify.app` para poder probar el frontend en Netlify antes de que el DNS propague. **Cuando `planificador.aulasonido.blog` sirva con HTTPS, vuelve a dejar `CORS_ORIGINS` solo en `https://planificador.aulasonido.blog`** (quitar la parte `.netlify.app`).
 - Los *deploy previews* de Netlify (URLs por rama/PR) **no** quedarán permitidos; para un deploy personal desde `main` no aplica.
 
 **Verificación tras el deploy:**
@@ -97,11 +98,16 @@ curl.exe -s -I -H "Origin: https://planificador.aulasonido.blog" https://TU-SERV
 
 **Add new site → Import an existing project** → conecta el mismo repo de GitHub.
 
+> **Hecho (2026-12-24):** sitio creado y deployado exitosamente → `https://planificador-clases-inclusivo.netlify.app`. El repo es un monorepo (no hay `package.json` en la raíz), así que Netlify NOautodetecta el build — hay que elegir **Configure manually** y llenar la tabla a mano.
+
 | Campo | Valor |
 |---|---|
+| **Base directory** | `frontend` (¡obligatorio! sin esto el build falla: no hay package.json en la raíz) |
 | Build command | `npm run build` (Netlify auto-instala con `npm ci` desde el lockfile) |
-| Publish directory | `build` |
+| Publish directory | `build` (relativo al base directory → `frontend/build`) |
 | Node version | 22 (lo fija `frontend/.node-version`; Netlify lo respeta) |
+
+> **Trampa de visibilidad:** los equipos Netlify nuevos vienen con visibilidad **privada** por defecto (el sitio devuelve 401 + redirect a login de Netlify para cualquier visitante). tras importar: **Project configuration → Visitor access → Project visibility → Customize → Public → Save**. Sin esto el sitio parece caído.
 
 **Site settings → Environment variables** (definirlas ANTES del primer build — CRA las inlinea en tiempo de build):
 
@@ -130,7 +136,9 @@ En el mismo panel donde administras la zona DNS actual (donde está el registro 
 
 | Tipo | Host / Nombre | Valor / Destino | TTL |
 |---|---|---|---|
-| **CNAME** | `planificador` | `<el-que-te-muestra-Netlify>.netlify.app` | Auto / 3600 |
+| **CNAME** | `planificador` | `planificador-clases-inclusivo.netlify.app` | Auto / 3600 |
+
+> **Hecho (2026-12-24):** el dominio `planificador.aulasonido.blog` ya está agregado en Netlify (estado *Waiting for DNS*) y es el dominio primario del sitio. El destino CNAME confirmado por Netlify es `planificador-clases-inclusivo.netlify.app` (no require verificación TXT del dominio padre para subdominios en este flujo).
 
 - Algunos paneles piden el FQDN completo (`planificador.aulasonido.blog`); otros añaden el dominio base solos — fíjate en la pista del campo.
 - **No toques** el registro A existente ni el CNAME de `www` (siguen apuntando a tu hosting WordPress).
