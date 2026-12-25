@@ -159,6 +159,8 @@ En el mismo panel donde administras la zona DNS actual (donde está el registro 
 
 ## 5. Keep-alive para Render free (evitar el cold start de ~50 s)
 
+> **Hecho (2026-12-25):** monitor creado en **UptimeRobot** (cuenta `andresmusic1@gmail.com`, plan Free — 1 de 50 monitores): HTTP `https://planificador-clases-inclusivo.onrender.com/health`, intervalo **5 min**, alertas por email activadas por defecto. Estado verificado: **Up, 100 % uptime**. El servicio ya no se duerme (5 min < umbral de 15 min de Render free).
+
 **El endpoint ya existe** (`backend/main.py`): `GET /health` → `{"status": "healthy"}` (20 bytes, sin BD, sin auth). No hay que crear nada.
 
 Render free duerme el servicio tras **15 min sin tráfico**; un ping externo cada <15 min lo mantiene despierto. Elige **una** de las dos opciones (no hacen falta ambas):
@@ -204,7 +206,7 @@ No hace falta iframe ni tocar CSP: el usuario navega directo al subdominio (mism
 
 ## 7. Checklist de verificación final
 
-> **Hecho (2026-12-25):** pasos 1–5 verificados vía `curl` (health 200, catálogo 200, CORS refleja solo `https://planificador.aulasonido.blog`, raíz y deep link SPA 200) y prueba funcional en navegador (menú de aulasonido.blog → login de la app). Pendiente: confirmar latencia del primer request del día tras configurar el keep-alive (§5).
+> **Hecho (2026-12-25):** pasos 1–5 verificados vía `curl` (health 200, catálogo 200, CORS refleja solo `https://planificador.aulasonido.blog`, raíz y deep link SPA 200) y prueba funcional completa en navegador (login, dashboard con Atlas, wizard, catálogo EBC/DBA 398 referentes, plantillas 5, cero errores CORS). Keep-alive (§5) activo → sin cold starts.
 
 Ejecuta en orden (sustituye `TU-SERVICIO` por el nombre real en `https://TU-SERVICIO.onrender.com`):
 
