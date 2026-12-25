@@ -16,6 +16,15 @@ jest.mock('../../components/Sidebar', () => {
   };
 });
 
+// ChatAssistant usa useMutation de React Query; estos tests de layout no
+// montan QueryClientProvider, así que se mockea (su comportamiento se cubre
+// en components/__tests__/ChatAssistant.test.tsx).
+jest.mock('../../components/ChatAssistant', () => {
+  return function MockChatAssistant({ open }: { open: boolean }) {
+    return <div data-testid="chat-assistant">{open ? 'abierto' : 'cerrado'}</div>;
+  };
+});
+
 const renderWithRouter = (component: React.ReactElement) => {
   return render(
     <BrowserRouter>
@@ -38,6 +47,12 @@ describe('AppLayout', () => {
     renderWithRouter(<AppLayout>{testChild}</AppLayout>);
     
     expect(screen.getByTestId('test-child')).toBeInTheDocument();
+  });
+
+  it('renders the chat assistant panel closed by default', () => {
+    renderWithRouter(<AppLayout />);
+
+    expect(screen.getByTestId('chat-assistant')).toHaveTextContent('cerrado');
   });
 
   it('has correct CSS classes for layout structure', () => {

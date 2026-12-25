@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import Sidebar from '../Sidebar';
 
@@ -26,6 +26,15 @@ describe('Sidebar', () => {
     renderWithRouter(<Sidebar />);
     
     expect(screen.getByText('Asistente IA')).toBeInTheDocument();
+  });
+
+  it('clicking the AI assistant button calls onToggleChat', () => {
+    const onToggleChat = jest.fn();
+    renderWithRouter(<Sidebar onToggleChat={onToggleChat} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /asistente ia/i }));
+
+    expect(onToggleChat).toHaveBeenCalledTimes(1);
   });
 
   it('navigation links have correct href attributes', () => {

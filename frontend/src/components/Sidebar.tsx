@@ -66,9 +66,11 @@ const iconMap: Record<string, React.ReactElement> = {
 
 interface SidebarProps {
   userRole?: 'teacher' | 'admin';
+  /** Abre/alterna el panel del Asistente IA (ChatAssistant en AppLayout). */
+  onToggleChat?: () => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ userRole = 'teacher' }) => {
+const Sidebar: React.FC<SidebarProps> = ({ userRole = 'teacher', onToggleChat }) => {
   const filteredItems = navigationItems.filter(item => 
     !item.roles || item.roles.includes(userRole)
   );
@@ -98,7 +100,11 @@ const Sidebar: React.FC<SidebarProps> = ({ userRole = 'teacher' }) => {
 
       {/* AI Assistant Toggle */}
       <div className="absolute bottom-4 left-4 right-4">
-        <button className="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-secondary-50 dark:bg-secondary-900/30 text-secondary-700 dark:text-secondary-300 rounded-lg hover:bg-secondary-100 dark:hover:bg-secondary-900/50 transition-colors">
+        <button
+          type="button"
+          onClick={onToggleChat}
+          className="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-secondary-50 dark:bg-secondary-900/30 text-secondary-700 dark:text-secondary-300 rounded-lg hover:bg-secondary-100 dark:hover:bg-secondary-900/50 transition-colors"
+        >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
           </svg>
