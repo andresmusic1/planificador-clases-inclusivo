@@ -1,0 +1,40 @@
+# ============================================================================
+# .gitignore raíz — planificador-clases-inclusivo
+# El proyecto aún NO es un repo git; este archivo deja todo listo para cuando
+# se inicialice (arquitectura de deploy: Netlify frontend + Render backend
+# + MongoDB Atlas). Las plantillas .env.example / .env.production SÍ se
+# commitean (no coinciden con ningún patrón de abajo).
+# ============================================================================
+
+# --- Dependencias y entornos virtuales (se regeneran: npm ci / uv + pip) ---
+node_modules/
+.venv/
+venv/
+
+# --- Cachés de build y test ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# --- Builds generados (se generan en el deploy; política aprobada 2026-12-24:
+#     frontend/build/ NO se commitea) ---
+frontend/build/
+build/
+dist/
+coverage/
+
+# --- Binarios empaquetados (Planeador_Inclusivo_DUA_v1.exe vive FUERA del
+#     repo, en la carpeta de respaldos/nube del usuario) ---
+*.exe
+
+# --- Secretos y configuración local ---
+.env
+*.local
+
+# --- Logs y archivos de SO ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
