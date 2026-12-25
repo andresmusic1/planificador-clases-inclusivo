@@ -82,7 +82,8 @@ Reglas del valor (el parser del backend acepta comas y también JSON):
 - La variable **reemplaza por completo** el default de desarrollo (`localhost:3000/5173`) en Render — es lo deseado; el dev local usa el backend local.
 - Opcional temporal: mientras el DNS no propaga, añade también el subdominio de Netlify para poder probar:
   `https://planificador.aulasonido.blog,httpsTU-SITIO.netlify.app` (luego puedes quitarlo).
-  > **Hecho (2026-12-24):** `CORS_ORIGINS` en Render está temporalmente en `https://planificador.aulasonido.blog,https://planificador-clases-inclusivo.netlify.app` para poder probar el frontend en Netlify antes de que el DNS propague. **Cuando `planificador.aulasonido.blog` sirva con HTTPS, vuelve a dejar `CORS_ORIGINS` solo en `https://planificador.aulasonido.blog`** (quitar la parte `.netlify.app`).
+  > **Hecho (2026-12-24):** `CORS_ORIGINS` en Render estuvo temporalmente en `https://planificador.aulasonido.blog,https://planificador-clases-inclusivo.netlify.app` para poder probar el frontend en Netlify antes de que el DNS propagara.
+  > **Hecho (2026-12-25):** `planificador.aulasonido.blog` sirve con HTTPS → el origen temporal `.netlify.app` fue **eliminado**. `CORS_ORIGINS` en Render quedó solo en `https://planificador.aulasonido.blog` (verificado: el dominio de producción es reflejado; `.netlify.app` y `localhost` ya no reciben cabecera CORS).
 - Los *deploy previews* de Netlify (URLs por rama/PR) **no** quedarán permitidos; para un deploy personal desde `main` no aplica.
 
 **Verificación tras el deploy:**
@@ -151,6 +152,8 @@ En el mismo panel donde administras la zona DNS actual (donde está el registro 
    ```
 2. Vuelve a Netlify → **Domain management** → el dominio debería pasar a verificado. Netlify emite el certificado **Let's Encrypt automáticamente** (tarda unos minutos tras la verificación).
 3. Prueba final: `https://planificador.aulasonido.blog` carga la app con candado HTTPS.
+
+> **Hecho (2026-12-25):** CNAME creado en el Zone Editor de cPanel (`cdns-nichonauta.com:2083`): `planificador.aulasonido.blog. → planificador-clases-inclusivo.netlify.app` (el registro A `75.102.57.151` y el CNAME de `www` quedaron intactos). Propagación inmediata (el nameserver autoritativo `ns1.cdns-nichonauta.com` lo respondió al momento). Netlify verificó el DNS ("DNS looks right") y emitió el certificado Let's Encrypt en ~10 min. Verificado: raíz HTTP 200, deep link SPA HTTP 200, CORS del backend refleja el dominio de producción.
 
 ---
 
