@@ -32,6 +32,8 @@ coverage/
 *.local
 # Credenciales sueltas del usuario (nunca commitear)
 atlas-credentials.env
+groq-credentials.env
+*-credentials.env
 mongo.txt
 *.credentials.env
 secrets*.txt

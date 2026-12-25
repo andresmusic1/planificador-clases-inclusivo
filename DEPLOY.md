@@ -110,6 +110,8 @@ Pasos (ejemplo Groq): cuenta gratis en console.groq.com → **API Keys** → cre
 
 > Nota: el servidor local de `llama.cpp` también es compatible (`http://localhost:8080/v1`), pero **solo sirve en desarrollo** — Render no puede alcanzar tu máquina local.
 
+> **Hecho (2026-12-24):** Groq ya está configurado en Render — `OPENAI_API_KEY` (clave creada en console.groq.com con nombre `planificador-produccion`, sin expiración), `OPENAI_BASE_URL=https://api.groq.com/openai/v1`, `OPENAI_MODEL=openai/gpt-oss-120b`. Respaldo de la clave en `groq-credentials.env` (ignorado por git). Verificado en producción: el Asistente IA y los botones del wizard responden con IA real (modelo `openai/gpt-oss-120b`, capa gratuita ~30 req/min / 1000/día). Para rotar o revocar: console.groq.com/keys → eliminar/crear clave y actualizar `OPENAI_API_KEY` en Render.
+
 ---
 
 ## 3. Netlify (frontend)
