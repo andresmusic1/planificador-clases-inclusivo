@@ -117,4 +117,22 @@ describe('Header', () => {
     const header = screen.getByRole('banner');
     expect(header).toBeInTheDocument();
   });
+
+  it('links to the aulasonido.blog portal in a new tab', () => {
+    renderHeader();
+
+    const portalLink = screen.getByRole('link', { name: /ir a aulasonido/i });
+    expect(portalLink).toHaveAttribute('href', 'https://aulasonido.blog');
+    expect(portalLink).toHaveAttribute('target', '_blank');
+    expect(portalLink).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('shows the portal link even when authenticated', () => {
+    apiService.setTokens(TEST_TOKENS);
+    renderHeader(mockUser);
+
+    expect(
+      screen.getByRole('link', { name: /ir a aulasonido/i })
+    ).toBeInTheDocument();
+  });
 });

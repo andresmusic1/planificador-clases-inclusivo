@@ -37,6 +37,17 @@ class Settings(BaseSettings):
 
     # AI Services
     OPENAI_API_KEY: str = ""
+    # Base URL de una API compatible con OpenAI. Vacío = OpenAI oficial
+    # (api.openai.com). Permite apuntar a cualquier proveedor del ecosistema:
+    #   Groq:            https://api.groq.com/openai/v1  (capa gratuita)
+    #   Google Gemini:   https://generativelanguage.googleapis.com/v1beta/openai/
+    #   OpenRouter:      https://openrouter.ai/api/v1
+    #   llama.cpp local: http://localhost:8080/v1  (solo desarrollo; Render no
+    #                     puede alcanzar la máquina local)
+    OPENAI_BASE_URL: str = ""
+    # Modelo usado cuando hay proveedor configurado (p. ej. "gpt-4o-mini" para
+    # OpenAI o "openai/gpt-oss-120b" para Groq).
+    OPENAI_MODEL: str = "gpt-4o-mini"
 
     @property
     def cors_origins(self) -> List[str]:

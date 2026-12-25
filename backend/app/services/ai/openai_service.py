@@ -28,9 +28,17 @@ class OpenAIService(AIService):
     """
 
     def __init__(self):
-        """Initialize the OpenAI client with API key from settings."""
-        self.client = AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
-        self.model = "gpt-4"  # Default model
+        """Initialize the client from settings.
+
+        Usa OPENAI_API_KEY siempre; OPENAI_BASE_URL permite apuntar a
+        cualquier endpoint compatible con OpenAI (Groq, Gemini, OpenRouter o
+        un llama.cpp local en desarrollo) — vacío queda el endpoint oficial.
+        """
+        self.client = AsyncOpenAI(
+            api_key=settings.OPENAI_API_KEY,
+            base_url=settings.OPENAI_BASE_URL or None,
+        )
+        self.model = settings.OPENAI_MODEL
 
     async def _generate_completion(self, messages: List[Dict[str, str]]) -> str:
         """

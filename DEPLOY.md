@@ -67,6 +67,8 @@ El `.exe` de 135 MB queda fuera (`*.exe` en `.gitignore`) — muévelo a tu carp
 | `CORS_ORIGINS` | `https://planificador.aulasonido.blog` (ver detalle abajo) |
 | `PYTHONUNBUFFERED` | `1` |
 | `OPENAI_API_KEY` | opcional (vacío = fallback local de la IA) |
+| `OPENAI_BASE_URL` | opcional (vacío = OpenAI oficial; ver "IA con proveedor gratuito") |
+| `OPENAI_MODEL` | opcional (default `gpt-4o-mini`; ej. `openai/gpt-oss-120b` con Groq) |
 
 ### CORS_ORIGINS en Render — detalle exacto
 
@@ -92,6 +94,21 @@ Reglas del valor (el parser del backend acepta comas y también JSON):
 curl.exe -s -I -H "Origin: https://planificador.aulasonido.blog" https://TU-SERVICIO.onrender.com/api/v1/referentes/meta
 # Se espera: access-control-allow-origin: https://planificador.aulasonido.blog
 ```
+
+### IA con proveedor gratuito (opcional)
+
+El chat «Asistente IA» y los botones «✨ Sugerir actividades/adaptaciones (IA)» del wizard usan IA real cuando `OPENAI_API_KEY` está definida (si no, fallback local curado). Con `OPENAI_BASE_URL` el mismo código apunta a **cualquier proveedor compatible con OpenAI**:
+
+| Proveedor | `OPENAI_BASE_URL` | `OPENAI_MODEL` ejemplo | Capa gratuita |
+|---|---|---|---|
+| OpenAI (default) | *(vacío)* | `gpt-4o-mini` | No (pago por uso) |
+| Groq | `https://api.groq.com/openai/v1` | `openai/gpt-oss-120b` | ✅ sin tarjeta (~30 req/min, 1000/día) |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai/` | `gemini-2.5-flash` | ✅ (con límites) |
+| OpenRouter | `https://openrouter.ai/api/v1` | modelos con `:free` | ✅ (con límites) |
+
+Pasos (ejemplo Groq): cuenta gratis en console.groq.com → **API Keys** → crear y copiar la clave → en Render **Environment** definir `OPENAI_API_KEY`, `OPENAI_BASE_URL` y `OPENAI_MODEL` → **Save** (redeploya solo). Las mismas variables sirven en desarrollo vía `backend/.env` (ejemplos en `backend/.env.example`).
+
+> Nota: el servidor local de `llama.cpp` también es compatible (`http://localhost:8080/v1`), pero **solo sirve en desarrollo** — Render no puede alcanzar tu máquina local.
 
 ---
 

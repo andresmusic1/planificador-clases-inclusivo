@@ -295,11 +295,25 @@ class TestOpenAIService:
             yield service, client, mock_client_cls
 
     def test_service_initialization(self, openai_mock):
-        """Service keeps the default model and builds its client from settings."""
+        """Service builds its client and model from settings."""
         service, client, mock_client_cls = openai_mock
         assert isinstance(service, AIService)
-        assert service.model == "gpt-4"
-        mock_client_cls.assert_called_once_with(api_key=settings.OPENAI_API_KEY)
+        assert service.model == settings.OPENAI_MODEL
+        mock_client_cls.assert_called_once_with(
+            api_key=settings.OPENAI_API_KEY, base_url=None
+        )
+
+    def test_service_uses_custom_base_url_and_model(self, monkeypatch):
+        """OPENAI_BASE_URL/OPENAI_MODEL redirigen el cliente (Groq, llama.cpp…)."""
+        monkeypatch.setattr(settings, "OPENAI_BASE_URL", "https://api.groq.com/openai/v1")
+        monkeypatch.setattr(settings, "OPENAI_MODEL", "openai/gpt-oss-120b")
+        with patch("app.services.ai.openai_service.AsyncOpenAI") as mock_client_cls:
+            service = OpenAIService()
+        assert service.model == "openai/gpt-oss-120b"
+        mock_client_cls.assert_called_once_with(
+            api_key=settings.OPENAI_API_KEY,
+            base_url="https://api.groq.com/openai/v1",
+        )
 
     @pytest.mark.asyncio
     async def test_suggest_activities_parses_json(self, openai_mock):
@@ -455,7 +469,7 @@ class TestAIServiceFactory:
         with patch("app.services.ai.openai_service.AsyncOpenAI") as mock_client_cls:
             service = await AIServiceFactory.get_service("openai")
         assert isinstance(service, OpenAIService)
-        mock_client_cls.assert_called_once_with(api_key="sk-test-key")
+        mock_client_cls.assert_called_once_with(api_key="sk-test-key", base_url=None)
 
     @pytest.mark.asyncio
     async def test_unknown_provider_returns_fallback(self, monkeypatch):
