@@ -196,9 +196,15 @@ Como las apps del sitio (`/escalas/`, `/reino-armonia/`) ya están enlazadas des
 
 No hace falta iframe ni tocar CSP: el usuario navega directo al subdominio (misma familia `*.aulasonido.blog` en cuanto a confianza, origen distinto pero CORS ya configurado en el paso 2).
 
+> **Hecho (2026-12-25):** ítem "Planificador Inclusivo" añadido como enlace personalizado de nivel superior, justo después del bloque de Laboratorio (antes de "Música para descansar"), en el menú "Main menu" (`menu-item-1611`). Guardado y verificado en el frontend: el link navega a `https://planificador.aulasonido.blog/login`.
+>
+> **Trampa del editor de menús nuevo (WP con accordion):** "Añadir al menú" inserta el ítem solo en el cliente; los enlaces "Subir/Bajar" del DOM apuntan a una acción servidor que falla si aún no se guardó (y la recarga descarta el cambio). Flujo correcto: añadir → reordenar en el DOM (`insertBefore`) → **Guardar menú** una sola vez.
+
 ---
 
 ## 7. Checklist de verificación final
+
+> **Hecho (2026-12-25):** pasos 1–5 verificados vía `curl` (health 200, catálogo 200, CORS refleja solo `https://planificador.aulasonido.blog`, raíz y deep link SPA 200) y prueba funcional en navegador (menú de aulasonido.blog → login de la app). Pendiente: confirmar latencia del primer request del día tras configurar el keep-alive (§5).
 
 Ejecuta en orden (sustituye `TU-SERVICIO` por el nombre real en `https://TU-SERVICIO.onrender.com`):
 
